@@ -66,8 +66,8 @@ export const WeekGrid = ({ currentDate, events }: WeekGridProps) => {
           "aria-label": hasEvents
             ? undefined
             : collapsed
-              ? `Expand empty hours from ${block.start}:00 to ${block.end}:00`
-              : `${hour}:00, Collapse empty hours from ${block.start}:00 to ${block.end}:00}`,
+              ? `Expand empty hours from ${formatHour(block.start)} to ${formatHour(block.end)}`
+              : `${formatHour(hour)}, Collapse empty hours from ${formatHour(block.start)} to ${formatHour(block.end)}}`,
           hasEvents,
           collapsed,
           onClick: () => !hasEvents && toggleBlock(blockIndex),
